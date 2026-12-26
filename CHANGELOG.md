@@ -1,3 +1,10 @@
+# [1.21.0](https://github.com/federicovezzoli/gcode-tools/compare/v1.20.3...v1.21.0) (2026-12-26)
+
+
+### Features
+
+* **surfacing:** add zig-zag toolpath option (closes [#12](https://github.com/federicovezzoli/gcode-tools/issues/12)) ([612a46a](https://github.com/federicovezzoli/gcode-tools/commit/612a46a8a46662efc369840ed9ffb80c6982882e))
+
 ## [1.20.3](https://github.com/federicovezzoli/gcode-tools/compare/v1.20.2...v1.20.3) (2026-10-22)
 
 
