@@ -1,3 +1,10 @@
+## [1.22.1](https://github.com/federicovezzoli/gcode-tools/compare/v1.22.0...v1.22.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* new surfacing defaults ([a8c4951](https://github.com/federicovezzoli/gcode-tools/commit/a8c4951a801f1c992cbd914acd35b7c81e17ca2b))
+
 # [1.22.0](https://github.com/federicovezzoli/gcode-tools/compare/v1.21.0...v1.22.0) (2026-12-26)
 
 
