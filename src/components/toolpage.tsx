@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { GcodeOutput } from '@/components/gcode-output'
+import { downloadGcode, GcodeOutput } from '@/components/gcode-output'
 import { ModeDescription } from '@/components/mode-description'
 import { ModeParamsForm } from '@/components/mode-params'
 import { ModeSelector } from '@/components/mode-selector'
@@ -85,10 +85,17 @@ export function ToolPage({ mode }: ToolPageProps) {
       </Button>
 
       <Tabs defaultValue="preview">
-        <TabsList>
-          <TabsTrigger value="preview">Preview</TabsTrigger>
-          <TabsTrigger value="gcode">G-Code</TabsTrigger>
-        </TabsList>
+        <div className="flex items-center justify-between gap-2">
+          <TabsList>
+            <TabsTrigger value="preview">Preview</TabsTrigger>
+            <TabsTrigger value="gcode">G-Code</TabsTrigger>
+          </TabsList>
+          {gcode && (
+            <Button size="sm" onClick={() => downloadGcode(gcode, filename)}>
+              Download
+            </Button>
+          )}
+        </div>
         <TabsContent value="preview" className="mt-3">
           <ToolpathPreview gcode={isDirty ? '' : gcode} mode={mode} modeParams={modeParams} universal={universal} />
         </TabsContent>

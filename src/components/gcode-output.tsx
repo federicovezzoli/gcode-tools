@@ -11,6 +11,16 @@ interface GcodeOutputProps {
   filename: string
 }
 
+export function downloadGcode(gcode: string, filename: string) {
+  const blob = new Blob([gcode], { type: 'text/plain' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = filename
+  a.click()
+  URL.revokeObjectURL(url)
+}
+
 export function GcodeOutput({ gcode, filename }: GcodeOutputProps) {
   const [copied, setCopied] = useState(false)
   const lineCount = gcode ? gcode.split('\n').length : 0
@@ -19,16 +29,6 @@ export function GcodeOutput({ gcode, filename }: GcodeOutputProps) {
     navigator.clipboard.writeText(gcode)
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
-  }
-
-  function handleDownload() {
-    const blob = new Blob([gcode], { type: 'text/plain' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = filename
-    a.click()
-    URL.revokeObjectURL(url)
   }
 
   return (
@@ -43,9 +43,6 @@ export function GcodeOutput({ gcode, filename }: GcodeOutputProps) {
               </Badge>
               <Button variant="outline" size="sm" className="h-7 text-xs" onClick={handleCopy}>
                 {copied ? 'Copied!' : 'Copy'}
-              </Button>
-              <Button size="sm" className="h-7 text-xs" onClick={handleDownload}>
-                Download
               </Button>
             </div>
           )}
