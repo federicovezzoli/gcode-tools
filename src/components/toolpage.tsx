@@ -1,7 +1,7 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { GcodeOutput } from '@/components/gcode-output'
 import { ModeDescription } from '@/components/mode-description'
 import { ModeParamsForm } from '@/components/mode-params'
@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { UniversalParamsForm } from '@/components/universal-params'
 import { generateGcode, getFilename, type Mode, type UniversalParams } from '@/lib/gcode'
+import { readQuery, writeQuery } from '@/lib/query-state'
 
 const BASE_UNIVERSAL: UniversalParams = {
   zero: false,
@@ -48,6 +49,8 @@ const DEFAULT_MODE_PARAMS: Record<string, Record<string, any>> = {
     perimeter: false,
     bit_width: 35,
     passes: 1,
+    horizontal_entry: false,
+    entry_slack: 2,
     zigzag: false,
   },
   hog: { orientation: 'X', hog_count: 1, hog_offset: 10, final_feedrate: 1000, final_stepover: 3 },
@@ -60,22 +63,39 @@ interface ToolPageProps {
 
 export function ToolPage({ mode }: ToolPageProps) {
   const router = useRouter()
-  const [universal, setUniversal] = useState<UniversalParams>({
-    ...BASE_UNIVERSAL,
-    ...(MODE_FEEDRATE_DEFAULTS[mode] ?? {}),
-  })
-  const [modeParams, setModeParams] = useState<Record<string, any>>(DEFAULT_MODE_PARAMS[mode] ?? {})
+  const universalDefaults: UniversalParams = { ...BASE_UNIVERSAL, ...(MODE_FEEDRATE_DEFAULTS[mode] ?? {}) }
+  const modeDefaults = DEFAULT_MODE_PARAMS[mode] ?? {}
+  const [universal, setUniversal] = useState<UniversalParams>(universalDefaults)
+  const [modeParams, setModeParams] = useState<Record<string, any>>(modeDefaults)
   const [gcode, setGcode] = useState('')
   const [filename, setFilename] = useState('')
   const [isDirty, setIsDirty] = useState(false)
 
+  // Restore from the URL after mount: the page is statically exported, so the query isn't known at render time.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: run once per mode; defaults are derived from mode
+  useEffect(() => {
+    const search = new URLSearchParams(window.location.search)
+    setUniversal(readQuery(universalDefaults, search))
+    setModeParams(readQuery(modeDefaults, search))
+  }, [mode])
+
+  function syncUrl(u: UniversalParams, m: Record<string, any>) {
+    const query = writeQuery([
+      [u, universalDefaults],
+      [m, modeDefaults],
+    ])
+    window.history.replaceState(null, '', window.location.pathname + query)
+  }
+
   function handleUniversalChange(params: UniversalParams) {
     setUniversal(params)
+    syncUrl(params, modeParams)
     setIsDirty(true)
   }
 
   function handleModeParamsChange(params: Record<string, any>) {
     setModeParams(params)
+    syncUrl(universal, params)
     setIsDirty(true)
   }
 
