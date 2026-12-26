@@ -1,3 +1,10 @@
+# [1.23.0](https://github.com/federicovezzoli/gcode-tools/compare/v1.22.1...v1.23.0) (2026-12-26)
+
+
+### Features
+
+* show download button on preview tab too ([2958375](https://github.com/federicovezzoli/gcode-tools/commit/2958375e83577cda822f8bf67ea6826e89e94903))
+
 ## [1.22.1](https://github.com/federicovezzoli/gcode-tools/compare/v1.22.0...v1.22.1) (2026-12-26)
 
 
