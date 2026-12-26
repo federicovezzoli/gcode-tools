@@ -1,3 +1,10 @@
+# [1.22.0](https://github.com/federicovezzoli/gcode-tools/compare/v1.21.0...v1.22.0) (2026-12-26)
+
+
+### Features
+
+* persist tool settings in URL query params ([535365a](https://github.com/federicovezzoli/gcode-tools/commit/535365a58c8baa2b52f4db02c4cc150b84e2c745)), closes [#14](https://github.com/federicovezzoli/gcode-tools/issues/14)
+
 # [1.21.0](https://github.com/federicovezzoli/gcode-tools/compare/v1.20.3...v1.21.0) (2026-12-26)
 
 
