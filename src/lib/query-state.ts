@@ -1,18 +1,10 @@
+import { ZERO_REFS } from '@/lib/gcode/types'
+
 type Params = Record<string, unknown>
 
 // Allowed values for string params; a string key missing here is rejected from the URL.
-const STRING_CHOICES: Record<string, readonly string[]> = {
-  zero_ref: [
-    'top-left',
-    'top-center',
-    'top-right',
-    'middle-left',
-    'middle-center',
-    'middle-right',
-    'bottom-left',
-    'bottom-center',
-    'bottom-right',
-  ],
+export const STRING_CHOICES: Record<string, readonly string[]> = {
+  zero_ref: ZERO_REFS,
   direction: ['N', 'S', 'E', 'W'],
   pass_axis: ['X', 'Y'],
   orientation: ['X', 'Y'],
