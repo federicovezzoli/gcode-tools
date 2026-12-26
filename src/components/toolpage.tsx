@@ -48,6 +48,7 @@ const DEFAULT_MODE_PARAMS: Record<string, Record<string, any>> = {
     perimeter: false,
     bit_width: 35,
     passes: 1,
+    zigzag: false,
   },
   hog: { orientation: 'X', hog_count: 1, hog_offset: 10, final_feedrate: 1000, final_stepover: 3 },
   'drill-grid': { spacing_x: 50, spacing_y: 50 },

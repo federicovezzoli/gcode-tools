@@ -74,6 +74,7 @@ function surfacing(
   drawspeed: number,
   horizontalEntry: boolean = false,
   entryOffset: number = 0,
+  zigzag: boolean = false,
 ): string {
   let strokestart: number, strokeend: number, rowstart: number, rowend: number, horiz: boolean
 
@@ -108,20 +109,30 @@ function surfacing(
   // Preserve the original integer formatting for the stroke-start coord when
   // there is no offset, so existing fixture output is unchanged.
   const fmtPlunge = (n: number) => (plungeOffset === 0 ? `${n}` : n.toFixed(3))
+  // zig-zag + horizontal entry: overshoot the far edge too, so step-overs happen outside the stock
+  const farCoord = strokeend + (zigzag ? -plungeOffset : 0)
+  // cutting move in stroke/row space, mapped to X/Y
+  const seg = (s0: number, r0: number, s1: number, r1: number) =>
+    horiz ? gen_subdivided_line(s0, r0, s1, r1, drawspeed) : gen_subdivided_line(r0, s0, r1, s1, drawspeed)
 
   let out = ''
   for (let row = 0; row < nrows; row++) {
     const rowcoord = rowstart + row * rowstep
-    if (horiz) {
+    if (zigzag && row > 0) {
+      // stay down: step over at the end of the previous stroke, then cut back the other way
+      const at = row % 2 === 1 ? farCoord : plungeCoord
+      out += seg(at, rowcoord - rowstep, at, rowcoord)
+      out += seg(at, rowcoord, row % 2 === 1 ? plungeCoord : farCoord, rowcoord)
+    } else if (horiz) {
       out += `G0 ${zup} F${vertical}\n` // raise to zup
       out += `G0 X${fmtPlunge(plungeCoord)} Y${rowcoord.toFixed(3)} F${rapid}\n` // rapid to plunge point (outside stock when horizontal_entry)
       out += `G1 ${zdn} F${vertical}\n` // plunge to zdn
-      out += gen_subdivided_line(plungeCoord, rowcoord, strokeend, rowcoord, drawspeed)
+      out += gen_subdivided_line(plungeCoord, rowcoord, farCoord, rowcoord, drawspeed)
     } else {
       out += `G0 ${zup} F${vertical}\n` // raise to zup
       out += `G0 X${rowcoord.toFixed(3)} Y${fmtPlunge(plungeCoord)} F${rapid}\n` // rapid to plunge point (outside stock when horizontal_entry)
       out += `G1 ${zdn} F${vertical}\n` // plunge to zdn
-      out += gen_subdivided_line(rowcoord, plungeCoord, rowcoord, strokeend, drawspeed)
+      out += gen_subdivided_line(rowcoord, plungeCoord, rowcoord, farCoord, drawspeed)
     }
   }
   out += `G0 ${zup} F${vertical}\n` // raise to zup
@@ -139,6 +150,7 @@ export function generateSurfacing(
   bitWidth: number,
   horizontalEntry: boolean,
   entrySlack: number,
+  zigzag: boolean,
   u: UniversalParams,
 ): string {
   const { pen_d, pen_u, rapid, vertical, drawspeed, xsize, ysize } = u
@@ -167,6 +179,7 @@ export function generateSurfacing(
           drawspeed,
           horizontalEntry,
           entryOffset,
+          zigzag,
         )
       } else {
         out += surfacing(
@@ -184,6 +197,7 @@ export function generateSurfacing(
           drawspeed,
           horizontalEntry,
           entryOffset,
+          zigzag,
         )
       }
     } else {
@@ -202,6 +216,7 @@ export function generateSurfacing(
         drawspeed,
         horizontalEntry,
         entryOffset,
+        zigzag,
       )
     }
   } else {
@@ -229,6 +244,7 @@ export function generateSurfacing(
             drawspeed,
             horizontalEntry,
             entryOffset,
+            zigzag,
           )
         } else {
           out += surfacing(
@@ -246,6 +262,7 @@ export function generateSurfacing(
             drawspeed,
             horizontalEntry,
             entryOffset,
+            zigzag,
           )
         }
       } else {
@@ -264,6 +281,7 @@ export function generateSurfacing(
           drawspeed,
           horizontalEntry,
           entryOffset,
+          zigzag,
         )
       }
 

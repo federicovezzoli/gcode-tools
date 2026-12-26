@@ -64,6 +64,7 @@ export function generateGcode(mode: Mode, universal: UniversalParams, modeParams
     const rawPasses = p.passes
     const passes = typeof rawPasses === 'number' && Number.isFinite(rawPasses) ? Math.max(1, Math.floor(rawPasses)) : 1
     if (passes > 1) out += `; passes: ${passes}\n`
+    if (p.zigzag) out += `; zigzag: true\n`
     if (p.horizontal_entry) {
       const bw = typeof p.bit_width === 'number' && p.bit_width > 0 ? p.bit_width : 35
       const slack = typeof p.entry_slack === 'number' && p.entry_slack >= 0 ? p.entry_slack : 2
@@ -141,6 +142,7 @@ export function generateGcode(mode: Mode, universal: UniversalParams, modeParams
       safeBitWidth,
       !!p.horizontal_entry,
       safeEntrySlack,
+      !!p.zigzag,
       universal,
     )
   }

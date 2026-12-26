@@ -73,6 +73,7 @@ export interface SurfacingParams {
   passes: number
   horizontal_entry: boolean
   entry_slack: number
+  zigzag: boolean
 }
 
 export interface HogParams {

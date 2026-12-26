@@ -132,13 +132,13 @@ const descriptions: Record<string, React.ReactNode> = {
   surfacing: (
     <>
       <p>
-        Generates strokes at a given depth traveling in only one direction. If the router is not quite perpendicular,
-        one side will cut slightly deeper — this is amplified for large-diameter bits.
+        Generates strokes at a given depth traveling in only one direction (unless zig-zag is enabled). If the router is
+        not quite perpendicular, one side will cut slightly deeper — this is amplified for large-diameter bits.
       </p>
       <p>
-        The cutting strategy lifts the bit between cuts to ensure only radial (not axial) cutting. The cutting direction
-        must be N, S, E, or W (+Y, −Y, +X, −X respectively). As an added feature, toolpath segments are kept relatively
-        short to allow dynamic feedrate adjustment via OctoPrint or LCD.
+        The cutting strategy lifts the bit between cuts (unless zig-zag is enabled) to ensure only radial (not axial)
+        cutting. The cutting direction must be N, S, E, or W (+Y, −Y, +X, −X respectively). As an added feature,
+        toolpath segments are kept relatively short to allow dynamic feedrate adjustment via OctoPrint or LCD.
       </p>
       <p className="text-destructive font-medium">
         Recommended feedrates for surfacing are much slower than for drawing and must be chosen manually — the defaults
@@ -148,6 +148,11 @@ const descriptions: Record<string, React.ReactNode> = {
         The <strong>perimeter</strong> option is for endgrain cutting boards or other tearout-prone situations. The tool
         traces the perimeter clockwise (twice) before surfacing, ensuring the perimeter is cut into the workpiece rather
         than out of it.
+      </p>
+      <p>
+        The <strong>zig-zag</strong> option keeps the bit down and alternates the cutting direction on every row,
+        skipping the lift and return moves. It is much faster, but every other row is a conventional cut instead of a
+        climb cut, so the finish can differ slightly between rows.
       </p>
       <div className="aspect-video w-full max-w-lg">
         <iframe
