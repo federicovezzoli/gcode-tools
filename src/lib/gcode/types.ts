@@ -15,16 +15,20 @@ export type Mode =
 
 export type Direction = 'N' | 'S' | 'E' | 'W'
 
-export type ZeroRef =
-  | 'top-left'
-  | 'top-center'
-  | 'top-right'
-  | 'middle-left'
-  | 'middle-center'
-  | 'middle-right'
-  | 'bottom-left'
-  | 'bottom-center'
-  | 'bottom-right'
+// Row-major order: the zero-reference picker renders this as a 3x3 grid.
+export const ZERO_REFS = [
+  'top-left',
+  'top-center',
+  'top-right',
+  'middle-left',
+  'middle-center',
+  'middle-right',
+  'bottom-left',
+  'bottom-center',
+  'bottom-right',
+] as const
+
+export type ZeroRef = (typeof ZERO_REFS)[number]
 
 export interface UniversalParams {
   zero: boolean

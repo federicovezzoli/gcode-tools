@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import type { Mode, UniversalParams, ZeroRef } from '@/lib/gcode'
+import { type Mode, type UniversalParams, ZERO_REFS, type ZeroRef } from '@/lib/gcode'
 
 interface UniversalParamsFormProps {
   value: UniversalParams
@@ -45,47 +45,25 @@ function NumField({
   )
 }
 
-const ZERO_REF_GRID: { ref: ZeroRef; label: string }[][] = [
-  [
-    { ref: 'top-left', label: 'Top left' },
-    { ref: 'top-center', label: 'Top center' },
-    { ref: 'top-right', label: 'Top right' },
-  ],
-  [
-    { ref: 'middle-left', label: 'Middle left' },
-    { ref: 'middle-center', label: 'Middle center' },
-    { ref: 'middle-right', label: 'Middle right' },
-  ],
-  [
-    { ref: 'bottom-left', label: 'Bottom left' },
-    { ref: 'bottom-center', label: 'Bottom center' },
-    { ref: 'bottom-right', label: 'Bottom right' },
-  ],
-]
-
 function ZeroRefGrid({ value, onChange }: { value: ZeroRef; onChange: (ref: ZeroRef) => void }) {
   return (
     <fieldset className="space-y-1.5 border-0 p-0 m-0">
       <legend className="text-xs text-muted-foreground mb-1.5">Workpiece zero reference point</legend>
       <div className="inline-grid grid-cols-3 gap-1 border rounded p-1">
-        {ZERO_REF_GRID.map((row) =>
-          row.map(({ ref, label }) => (
-            <button
-              key={ref}
-              type="button"
-              aria-pressed={value === ref}
-              onClick={() => onChange(ref)}
-              className={[
-                'h-8 px-2 rounded text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                value === ref
-                  ? 'bg-primary text-primary-foreground'
-                  : 'bg-muted text-muted-foreground hover:bg-muted/70',
-              ].join(' ')}
-            >
-              {label}
-            </button>
-          )),
-        )}
+        {ZERO_REFS.map((ref) => (
+          <button
+            key={ref}
+            type="button"
+            aria-pressed={value === ref}
+            onClick={() => onChange(ref)}
+            className={[
+              'h-8 px-2 rounded text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+              value === ref ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground hover:bg-muted/70',
+            ].join(' ')}
+          >
+            {ref[0].toUpperCase() + ref.slice(1).replace('-', ' ')}
+          </button>
+        ))}
       </div>
     </fieldset>
   )
