@@ -1,3 +1,10 @@
+## [1.23.1](https://github.com/federicovezzoli/gcode-tools/compare/v1.23.0...v1.23.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* **surfacing:** move zig-zag into the milling type select ([ffbcc9f](https://github.com/federicovezzoli/gcode-tools/commit/ffbcc9f6b884b4f368c8cbc3d7f9e131865c8102))
+
 # [1.23.0](https://github.com/federicovezzoli/gcode-tools/compare/v1.22.1...v1.23.0) (2026-12-26)
 
 
