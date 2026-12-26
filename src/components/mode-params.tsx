@@ -164,15 +164,6 @@ export function ModeParamsForm({ mode, value, onChange, xsize = 100, ysize = 100
         {mode === 'surfacing' && (
           <>
             <NumField label="Bit Width" name="bit_width" value={value.bit_width ?? 35} unit="mm" onChange={set} />
-            <div className="space-y-1">
-              <CheckField label="Zig-zag (bidirectional)" name="zigzag" value={value.zigzag ?? false} onChange={set} />
-              {(value.zigzag ?? false) && (
-                <p className="text-xs text-muted-foreground">
-                  Bit stays down and alternates direction each row — faster, but rows alternate climb and conventional
-                  cutting.
-                </p>
-              )}
-            </div>
             <CheckField
               label="Horizontal entry (flattening bit)"
               name="horizontal_entry"
@@ -273,8 +264,9 @@ export function ModeParamsForm({ mode, value, onChange, xsize = 100, ysize = 100
             <div className="space-y-1">
               <Label className="text-xs">Milling Type</Label>
               <Select
-                value={(value.climb ?? true) ? 'climb' : 'conventional'}
-                onValueChange={(v) => set('climb', v === 'climb')}
+                value={value.zigzag ? 'zigzag' : (value.climb ?? true) ? 'climb' : 'conventional'}
+                // zig-zag always starts on the climb side, so no hidden setting changes the output
+                onValueChange={(v) => onChange({ ...value, climb: v !== 'conventional', zigzag: v === 'zigzag' })}
               >
                 <SelectTrigger className="h-8 text-sm">
                   <SelectValue />
@@ -282,12 +274,15 @@ export function ModeParamsForm({ mode, value, onChange, xsize = 100, ysize = 100
                 <SelectContent>
                   <SelectItem value="climb">Climb</SelectItem>
                   <SelectItem value="conventional">Conventional</SelectItem>
+                  <SelectItem value="zigzag">Zig-zag (bidirectional)</SelectItem>
                 </SelectContent>
               </Select>
               <p className="text-xs text-muted-foreground">
-                {(value.climb ?? true)
-                  ? 'Climb milling: cutter rotation and feed direction align. Better surface finish; requires rigid setup.'
-                  : 'Conventional milling: cutter rotation opposes feed direction. Safer on less rigid machines.'}
+                {value.zigzag
+                  ? 'Zig-zag: bit stays down and alternates direction each row. Faster, but rows alternate climb and conventional cutting.'
+                  : (value.climb ?? true)
+                    ? 'Climb milling: cutter rotation and feed direction align. Better surface finish; requires rigid setup.'
+                    : 'Conventional milling: cutter rotation opposes feed direction. Safer on less rigid machines.'}
               </p>
             </div>
             <CheckField
