@@ -190,7 +190,7 @@ export function ModeParamsForm({ mode, value, onChange, xsize = 100, ysize = 100
                   onChange={(k, v) => set(k, Math.max(0, v))}
                 />
                 <p className="text-xs text-muted-foreground">
-                  {`Bit plunges ${((value.bit_width ?? 35) / 2 + (value.entry_slack ?? 2)).toFixed(1)} mm outside the stock edge (bit radius + slack), then enters horizontally.`}
+                  {`Bit plunges ${((value.bit_width ?? 35) / 2 + (value.entry_slack ?? 2)).toFixed(1)} mm outside the stock edge (bit radius + slack), then enters horizontally.${(value.zigzag ?? false) ? ' With zig-zag it also runs the same distance past the far edge — check travel limits and clamps.' : ''}`}
                 </p>
               </div>
             )}
