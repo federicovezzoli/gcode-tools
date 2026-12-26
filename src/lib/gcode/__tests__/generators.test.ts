@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { generateGcode } from '../index'
-import type { UniversalParams } from '../types'
+import type { SurfacingParams, UniversalParams } from '../types'
 
 const FIXTURES = join(import.meta.dirname, 'fixtures')
 
@@ -182,6 +182,36 @@ describe('surfacing – horizontal entry', () => {
       expect(Math.max(...xs)).toBeCloseTo(BASE.xsize, 2)
     }
   })
+})
+
+describe('surfacing – zig-zag', () => {
+  const ZX = { stepover: 12, pass_axis: 'X', climb: true, perimeter: false, zigzag: true } as SurfacingParams
+  const ZY_ENTRY = { ...ZX, pass_axis: 'Y', horizontal_entry: true, bit_width: 35, entry_slack: 2 } as SurfacingParams
+
+  it('X fixture', () => expect(generateGcode('surfacing', BASE, ZX)).toBe(fixture('surfacing_zigzag')))
+  it('Y + horizontal entry fixture', () =>
+    expect(generateGcode('surfacing', BASE, ZY_ENTRY)).toBe(fixture('surfacing_zigzag_entry')))
+
+  it('plunges once and never lifts between rows', () => {
+    const lines = generateGcode('surfacing', BASE, ZX).split('\n')
+    expect(lines.filter((l) => /^G1 +Z/.test(l)).length).toBe(1)
+    expect(lines.filter((l) => /^G0 +Z/.test(l)).length).toBe(2) // initial lift + final lift
+  })
+
+  it('horizontal entry: every Y step-over happens outside the stock', () => {
+    const cuts = generateGcode('surfacing', BASE, ZY_ENTRY)
+      .split('\n')
+      .flatMap((l) => {
+        const m = l.match(/^G1 X(-?[\d.]+) Y(-?[\d.]+) F\d+$/)
+        return m ? [{ x: parseFloat(m[1]), y: parseFloat(m[2]) }] : []
+      })
+    for (let i = 1; i < cuts.length; i++) {
+      if (cuts[i].x !== cuts[i - 1].x) expect(Math.abs(cuts[i].y - 50)).toBeCloseTo(50 + 19.5, 3)
+    }
+  })
+
+  it('off → output identical to baseline', () =>
+    expect(generateGcode('surfacing', BASE, { ...ZX, zigzag: false })).toBe(fixture('surfacing_E')))
 })
 
 describe('hog', () => {

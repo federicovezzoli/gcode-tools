@@ -149,6 +149,11 @@ const descriptions: Record<string, React.ReactNode> = {
         traces the perimeter clockwise (twice) before surfacing, ensuring the perimeter is cut into the workpiece rather
         than out of it.
       </p>
+      <p>
+        The <strong>zig-zag</strong> option keeps the bit down and alternates the cutting direction on every row,
+        skipping the lift and return moves. It is much faster, but every other row is a conventional cut instead of a
+        climb cut, so the finish can differ slightly between rows.
+      </p>
       <div className="aspect-video w-full max-w-lg">
         <iframe
           className="w-full h-full rounded-md"

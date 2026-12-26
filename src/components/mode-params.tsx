@@ -164,6 +164,15 @@ export function ModeParamsForm({ mode, value, onChange, xsize = 100, ysize = 100
         {mode === 'surfacing' && (
           <>
             <NumField label="Bit Width" name="bit_width" value={value.bit_width ?? 35} unit="mm" onChange={set} />
+            <div className="space-y-1">
+              <CheckField label="Zig-zag (bidirectional)" name="zigzag" value={value.zigzag ?? false} onChange={set} />
+              {(value.zigzag ?? false) && (
+                <p className="text-xs text-muted-foreground">
+                  Bit stays down and alternates direction each row — faster, but rows alternate climb and conventional
+                  cutting.
+                </p>
+              )}
+            </div>
             <CheckField
               label="Horizontal entry (flattening bit)"
               name="horizontal_entry"
