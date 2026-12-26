@@ -14,7 +14,7 @@ export const BASE_UNIVERSAL: UniversalParams = {
 }
 
 export const MODE_FEEDRATE_DEFAULTS: Partial<Record<Mode, Partial<UniversalParams>>> = {
-  surfacing: { vertical: 300, rapid: 2500, drawspeed: 2000, pen_d: -2, pen_u: 10 },
+  surfacing: { vertical: 300, rapid: 2700, drawspeed: 2100, pen_d: -2, pen_u: 10 },
   'drill-grid': { vertical: 300, pen_d: -10, pen_u: 5 },
 }
 
